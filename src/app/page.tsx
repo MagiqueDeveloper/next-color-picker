@@ -30,7 +30,7 @@ export default function Home() {
                     setSelectedColor(lastColor);
                 }
 
-                await delay(500);
+                await delay(800);
 
                 setColorLoaded(true);
             }
@@ -60,9 +60,9 @@ export default function Home() {
             className="h-[100vh] flex flex-col justify-center items-center align-middle"
         >
             <motion.div
-                animate={{ opacity: 1 }}
+                animate={{ opacity: colorLoaded ? 1 : 0 }}
                 initial={{ opacity: 0 }}
-                transition={{ duration: 0.5, delay: 0.5 }}
+                transition={{ duration: 0.5 }}
             >
                 <HexColorPicker
                     color={selectedColor}
@@ -73,9 +73,9 @@ export default function Home() {
                 style={{
                     color: textColor,
                 }}
-                animate={{ opacity: 1 }}
+                animate={{ opacity: colorLoaded ? 1 : 0 }}
                 initial={{ opacity: 0 }}
-                transition={{ duration: 0.5, delay: 0.5 }}
+                transition={{ duration: 0.5 }}
                 className={`${interFont.className} font-semibold pt-2`}
             >
                 {selectedColor}
