@@ -30,7 +30,7 @@ export default function Home() {
                     setSelectedColor(lastColor);
                 }
 
-                await delay(800);
+                await delay(1000);
 
                 setColorLoaded(true);
             }
