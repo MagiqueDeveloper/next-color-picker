@@ -13,7 +13,7 @@ const interFont = Inter({
 });
 
 // Page
-export default function () {
+export default function Home() {
     const [selectedColor, setSelectedColor] = React.useState("#aabbcc");
     const [textColor, setTextColor] = React.useState("");
 
