@@ -44,7 +44,7 @@ export default function MainPage() {
             }
         }
         complete();
-    }, []);
+    }, [searchParams]);
 
     // Set Last Color & Text Color
     React.useEffect(() => {

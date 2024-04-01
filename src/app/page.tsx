@@ -3,11 +3,12 @@
 import { Suspense } from "react";
 
 // Components
-import MainPage from "../components/MainPage";
+import MainPage from "@/components/MainPage";
+import LoadingBG from "@/components/LoadingBG";
 
 export default function HomePage() {
     return (
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense fallback={<LoadingBG />}>
             <MainPage />
         </Suspense>
     );
