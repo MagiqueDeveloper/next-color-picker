@@ -16,7 +16,7 @@ const interFont = Inter({
 });
 
 // Page
-export default function () {
+export default function MainPage() {
     const searchParams = useSearchParams();
 
     const [selectedColor, setSelectedColor] = React.useState("#aabbcc");
