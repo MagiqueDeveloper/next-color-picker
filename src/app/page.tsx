@@ -4,10 +4,12 @@
 import React from "react";
 import delay from "delay";
 
-import { useSearchParams } from "next/navigation";
 import { colord } from "colord";
 import { HexColorPicker } from "react-colorful";
 import { motion } from "framer-motion";
+
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 
 // Fonts
 import { Inter } from "next/font/google";
@@ -60,34 +62,36 @@ export default function Home() {
     }, [selectedColor]);
 
     return (
-        <div
-            style={{
-                backgroundColor: selectedColor,
-                transition: colorLoaded ? "0s" : "2s",
-            }}
-            className="h-[100vh] flex flex-col justify-center items-center align-middle"
-        >
-            <motion.div
-                animate={{ opacity: colorLoaded ? 1 : 0 }}
-                initial={{ opacity: 0 }}
-                transition={{ duration: 0.5 }}
-            >
-                <HexColorPicker
-                    color={selectedColor}
-                    onChange={setSelectedColor}
-                />
-            </motion.div>
-            <motion.p
+        <Suspense>
+            <div
                 style={{
-                    color: textColor,
+                    backgroundColor: selectedColor,
+                    transition: colorLoaded ? "0s" : "2s",
                 }}
-                animate={{ opacity: colorLoaded ? 1 : 0 }}
-                initial={{ opacity: 0 }}
-                transition={{ duration: 0.5 }}
-                className={`${interFont.className} font-semibold pt-2`}
+                className="h-[100vh] flex flex-col justify-center items-center align-middle"
             >
-                {selectedColor}
-            </motion.p>
-        </div>
+                <motion.div
+                    animate={{ opacity: colorLoaded ? 1 : 0 }}
+                    initial={{ opacity: 0 }}
+                    transition={{ duration: 0.5 }}
+                >
+                    <HexColorPicker
+                        color={selectedColor}
+                        onChange={setSelectedColor}
+                    />
+                </motion.div>
+                <motion.p
+                    style={{
+                        color: textColor,
+                    }}
+                    animate={{ opacity: colorLoaded ? 1 : 0 }}
+                    initial={{ opacity: 0 }}
+                    transition={{ duration: 0.5 }}
+                    className={`${interFont.className} font-semibold pt-2`}
+                >
+                    {selectedColor}
+                </motion.p>
+            </div>
+        </Suspense>
     );
 }
