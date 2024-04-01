@@ -4,6 +4,7 @@
 import React from "react";
 import delay from "delay";
 
+import { useSearchParams } from "next/navigation";
 import { colord } from "colord";
 import { HexColorPicker } from "react-colorful";
 import { motion } from "framer-motion";
@@ -16,6 +17,8 @@ const interFont = Inter({
 
 // Page
 export default function Home() {
+    const searchParams = useSearchParams();
+
     const [selectedColor, setSelectedColor] = React.useState("#aabbcc");
     const [textColor, setTextColor] = React.useState("");
     const [colorLoaded, setColorLoaded] = React.useState(false);
@@ -24,9 +27,14 @@ export default function Home() {
     React.useEffect(() => {
         async function complete() {
             if (typeof window !== undefined) {
+                const queryColor = searchParams.get("color");
                 const lastColor = localStorage.getItem("lastColor");
 
-                if (lastColor && colord(lastColor).isValid()) {
+                if (queryColor && colord(`#${queryColor}`).isValid()) {
+                    console.log("Valid Query");
+                    setSelectedColor(`#${queryColor}`);
+                } else if (lastColor && colord(lastColor).isValid()) {
+                    console.log("Valid Last");
                     setSelectedColor(lastColor);
                 }
 
