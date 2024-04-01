@@ -6,6 +6,7 @@ import delay from "delay";
 import { colord } from "colord";
 import { HexColorPicker } from "react-colorful";
 import { motion } from "framer-motion";
+import { Snippet } from "@nextui-org/react";
 
 import { useSearchParams } from "next/navigation";
 
@@ -65,29 +66,39 @@ export default function MainPage() {
                 backgroundColor: selectedColor,
                 transition: colorLoaded ? "0s" : "2s",
             }}
-            className="h-[100vh] flex flex-col justify-center items-center align-middle"
         >
             <motion.div
                 animate={{ opacity: colorLoaded ? 1 : 0 }}
                 initial={{ opacity: 0 }}
                 transition={{ duration: 0.5 }}
+                className="h-[100vh] flex flex-col justify-center items-center align-middle"
             >
                 <HexColorPicker
                     color={selectedColor}
                     onChange={setSelectedColor}
                 />
+                <p
+                    style={{
+                        color: textColor,
+                    }}
+                    className={`${interFont.className} text-center font-semibold pt-2`}
+                >
+                    {selectedColor}
+                </p>
+
+                <Snippet
+                    hideSymbol
+                    className="mt-6"
+                    tooltipProps={{
+                        content: "Copy Shareable URL",
+                    }}
+                >
+                    {`https://colors.qvgk.org/?color=${selectedColor.replace(
+                        "#",
+                        ""
+                    )}`}
+                </Snippet>
             </motion.div>
-            <motion.p
-                style={{
-                    color: textColor,
-                }}
-                animate={{ opacity: colorLoaded ? 1 : 0 }}
-                initial={{ opacity: 0 }}
-                transition={{ duration: 0.5 }}
-                className={`${interFont.className} font-semibold pt-2`}
-            >
-                {selectedColor}
-            </motion.p>
         </div>
     );
 }
