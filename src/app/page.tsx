@@ -62,36 +62,36 @@ export default function Home() {
     }, [selectedColor]);
 
     return (
-        <Suspense>
-            <div
-                style={{
-                    backgroundColor: selectedColor,
-                    transition: colorLoaded ? "0s" : "2s",
-                }}
-                className="h-[100vh] flex flex-col justify-center items-center align-middle"
+        <div
+            style={{
+                backgroundColor: selectedColor,
+                transition: colorLoaded ? "0s" : "2s",
+            }}
+            className="h-[100vh] flex flex-col justify-center items-center align-middle"
+        >
+            <motion.div
+                animate={{ opacity: colorLoaded ? 1 : 0 }}
+                initial={{ opacity: 0 }}
+                transition={{ duration: 0.5 }}
             >
-                <motion.div
-                    animate={{ opacity: colorLoaded ? 1 : 0 }}
-                    initial={{ opacity: 0 }}
-                    transition={{ duration: 0.5 }}
-                >
+                <Suspense>
                     <HexColorPicker
                         color={selectedColor}
                         onChange={setSelectedColor}
                     />
-                </motion.div>
-                <motion.p
-                    style={{
-                        color: textColor,
-                    }}
-                    animate={{ opacity: colorLoaded ? 1 : 0 }}
-                    initial={{ opacity: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className={`${interFont.className} font-semibold pt-2`}
-                >
-                    {selectedColor}
-                </motion.p>
-            </div>
-        </Suspense>
+                </Suspense>
+            </motion.div>
+            <motion.p
+                style={{
+                    color: textColor,
+                }}
+                animate={{ opacity: colorLoaded ? 1 : 0 }}
+                initial={{ opacity: 0 }}
+                transition={{ duration: 0.5 }}
+                className={`${interFont.className} font-semibold pt-2`}
+            >
+                {selectedColor}
+            </motion.p>
+        </div>
     );
 }
