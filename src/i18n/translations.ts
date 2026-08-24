@@ -1,12 +1,25 @@
 import type { Locale } from "./config";
 
+/**
+ * All user-facing strings, keyed by locale.
+ *
+ * Every locale must define the exact same set of keys as the default locale
+ * (en). The `check:translations` script enforces this in CI.
+ */
 export type Translation = {
+  /** Name of the app, used in the page <title>. */
   appName: string;
+  /** Short description, used in the page meta description. */
   description: string;
+  /** Verb used as the prefix for copy-button labels, e.g. "Copy HEX". */
   copy: string;
+  /** Feedback shown after a value is copied. */
   copied: string;
+  /** Label for the language switcher. */
   language: string;
+  /** Message shown on the 404 page. */
   notFound: string;
+  /** Link text back to the picker, shown on the 404 page. */
   backToPicker: string;
 };
 
@@ -73,6 +86,7 @@ export const translations: Record<Locale, Translation> = {
   },
 };
 
+/** Returns the translations for a locale. */
 export function getTranslations(locale: Locale): Translation {
   return translations[locale];
 }

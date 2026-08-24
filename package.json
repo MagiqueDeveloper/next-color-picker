@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:translations": "bun scripts/check-translations.ts"
   },
   "dependencies": {
     "colord": "^2.10.0",

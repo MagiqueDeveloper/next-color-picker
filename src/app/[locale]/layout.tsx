@@ -5,6 +5,10 @@ import SetLang from "@/components/SetLang";
 import { isLocale, locales } from "@/i18n/config";
 import { getTranslations } from "@/i18n/translations";
 
+/**
+ * Prerender one static page per supported locale (required for static
+ * export).
+ */
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
@@ -16,6 +20,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
+
   const t = getTranslations(locale);
   return {
     title: t.appName,

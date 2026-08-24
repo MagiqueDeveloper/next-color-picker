@@ -10,9 +10,16 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import type { Locale } from "@/i18n/config";
 import type { Translation } from "@/i18n/translations";
 
+/** Default color shown before any stored or query color is loaded. */
 const DEFAULT_COLOR = "#aabbcc";
+
+/** localStorage key for the last color the user picked. */
 const LAST_COLOR_KEY = "ncp:lastColor";
 
+/**
+ * Returns the text color that contrasts best with the given background:
+ * white on dark colors, near-black on light colors.
+ */
 function toneFor(hex: string) {
   return colord(hex).isDark() ? "#ffffff" : "#1a1a1a";
 }
@@ -26,12 +33,18 @@ export default function ColorPickerApp({
 }) {
   const searchParams = useSearchParams();
 
+  // ---- State -----------------------------------------------------------
+
   const [color, setColor] = useState(DEFAULT_COLOR);
-  const [tone, setTone] = useState("#1a1a1a");
   const [ready, setReady] = useState(false);
   const [shareUrl, setShareUrl] = useState("");
 
-  // Initial load: URL ?color= wins, then localStorage, then default.
+  // The contrast tone is purely derived from the selected color.
+  const tone = toneFor(color);
+
+  // ---- Initial load -----------------------------------------------------
+  // Precedence: URL ?color= param, then localStorage, then the default.
+  // Runs after hydration because it reads client-only state.
   useEffect(() => {
     const query = searchParams.get("color");
     const fromQuery =
@@ -41,26 +54,28 @@ export default function ColorPickerApp({
       stored && colord(stored).isValid() ? stored : null;
 
     const initial = fromQuery ?? fromStorage ?? DEFAULT_COLOR;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time client init from URL/localStorage, must run post-hydration
     setColor(initial);
-    setTone(toneFor(initial));
 
     // Let the background ease from the default color to the loaded one.
     const timer = window.setTimeout(() => setReady(true), 200);
     return () => window.clearTimeout(timer);
   }, [searchParams]);
 
-  // Shareable URL from the live origin (no hardcoded domain).
+  // ---- Shareable URL ----------------------------------------------------
+  // Built from the live origin so it works on any deployment, and keeps
+  // the current locale path (e.g. /en/?color=ff5733).
   useEffect(() => {
     const base = `${window.location.origin}${window.location.pathname}`;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- client-only value (window.location), computed post-hydration
     setShareUrl(`${base}?color=${color.replace("#", "")}`);
   }, [color]);
 
-  // Persist + contrast.
+  // ---- Persistence ------------------------------------------------------
   useEffect(() => {
     if (color !== DEFAULT_COLOR) {
       localStorage.setItem(LAST_COLOR_KEY, color);
     }
-    setTone(toneFor(color));
   }, [color]);
 
   const select = useCallback((next: string) => {
@@ -69,6 +84,8 @@ export default function ColorPickerApp({
 
   const rgb = colord(color).toRgbString();
   const hsl = colord(color).toHslString();
+
+  // ---- Render -----------------------------------------------------------
 
   return (
     <main
@@ -80,14 +97,13 @@ export default function ColorPickerApp({
           ready ? "opacity-100" : "opacity-0"
         }`}
         style={{
-          backgroundColor: "rgba(255,255,255,0.12)",
+          backgroundColor: "rgba(255, 255, 255, 0.12)",
           borderColor: `${tone}33`,
         }}
       >
-        <LanguageSwitcher current={locale} tone={tone} />
-
         <HexColorPicker color={color} onChange={select} />
 
+        {/* Selected color + HEX copy */}
         <div className="mt-5 flex items-center justify-between gap-3">
           <p className="font-mono text-3xl font-semibold tracking-tight">
             {color.toUpperCase()}
@@ -95,11 +111,13 @@ export default function ColorPickerApp({
           <CopyButton label="HEX" value={color} tone={tone} t={t} />
         </div>
 
+        {/* RGB + HSL copy */}
         <div className="mt-3 grid grid-cols-2 gap-2">
           <CopyButton label="RGB" value={rgb} tone={tone} t={t} />
           <CopyButton label="HSL" value={hsl} tone={tone} t={t} />
         </div>
 
+        {/* Shareable URL */}
         <div
           className="mt-4 flex items-center gap-2 rounded-xl border px-3 py-2"
           style={{ borderColor: `${tone}33` }}
@@ -110,6 +128,8 @@ export default function ColorPickerApp({
           <CopyButton label="URL" value={shareUrl} tone={tone} t={t} />
         </div>
       </div>
+
+      <LanguageSwitcher current={locale} tone={tone} />
     </main>
   );
 }

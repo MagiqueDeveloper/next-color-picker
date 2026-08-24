@@ -13,6 +13,7 @@ export default async function LocalePage({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+
   const t = getTranslations(locale);
 
   return (
