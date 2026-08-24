@@ -6,6 +6,9 @@ import { colord } from "colord";
 import { HexColorPicker } from "react-colorful";
 
 import CopyButton from "./CopyButton";
+import LanguageSwitcher from "./LanguageSwitcher";
+import type { Locale } from "@/i18n/config";
+import type { Translation } from "@/i18n/translations";
 
 const DEFAULT_COLOR = "#aabbcc";
 const LAST_COLOR_KEY = "ncp:lastColor";
@@ -14,7 +17,13 @@ function toneFor(hex: string) {
   return colord(hex).isDark() ? "#ffffff" : "#1a1a1a";
 }
 
-export default function ColorPickerApp() {
+export default function ColorPickerApp({
+  t,
+  locale,
+}: {
+  t: Translation;
+  locale: Locale;
+}) {
   const searchParams = useSearchParams();
 
   const [color, setColor] = useState(DEFAULT_COLOR);
@@ -31,13 +40,13 @@ export default function ColorPickerApp() {
     const fromStorage =
       stored && colord(stored).isValid() ? stored : null;
 
- const initial = fromQuery ?? fromStorage ?? DEFAULT_COLOR;
+    const initial = fromQuery ?? fromStorage ?? DEFAULT_COLOR;
     setColor(initial);
     setTone(toneFor(initial));
 
     // Let the background ease from the default color to the loaded one.
-    const t = window.setTimeout(() => setReady(true), 200);
-    return () => window.clearTimeout(t);
+    const timer = window.setTimeout(() => setReady(true), 200);
+    return () => window.clearTimeout(timer);
   }, [searchParams]);
 
   // Shareable URL from the live origin (no hardcoded domain).
@@ -75,18 +84,20 @@ export default function ColorPickerApp() {
           borderColor: `${tone}33`,
         }}
       >
+        <LanguageSwitcher current={locale} tone={tone} />
+
         <HexColorPicker color={color} onChange={select} />
 
         <div className="mt-5 flex items-center justify-between gap-3">
           <p className="font-mono text-3xl font-semibold tracking-tight">
             {color.toUpperCase()}
           </p>
-          <CopyButton label="HEX" value={color} tone={tone} />
+          <CopyButton label="HEX" value={color} tone={tone} t={t} />
         </div>
 
         <div className="mt-3 grid grid-cols-2 gap-2">
-          <CopyButton label="RGB" value={rgb} tone={tone} />
-          <CopyButton label="HSL" value={hsl} tone={tone} />
+          <CopyButton label="RGB" value={rgb} tone={tone} t={t} />
+          <CopyButton label="HSL" value={hsl} tone={tone} t={t} />
         </div>
 
         <div
@@ -96,7 +107,7 @@ export default function ColorPickerApp() {
           <span className="min-w-0 flex-1 truncate font-mono text-xs opacity-80">
             {shareUrl}
           </span>
-          <CopyButton label="URL" value={shareUrl} tone={tone} />
+          <CopyButton label="URL" value={shareUrl} tone={tone} t={t} />
         </div>
       </div>
     </main>

@@ -1,12 +1,5 @@
-import { Suspense } from "react";
+import RootRedirect from "@/components/RootRedirect";
 
-import ColorPickerApp from "@/components/ColorPickerApp";
-import LoadingScreen from "@/components/LoadingScreen";
-
-export default function Home() {
-  return (
-    <Suspense fallback={<LoadingScreen />}>
-      <ColorPickerApp />
-    </Suspense>
-  );
+export default function RootPage() {
+  return <RootRedirect />;
 }

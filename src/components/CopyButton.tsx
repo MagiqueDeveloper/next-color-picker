@@ -2,14 +2,18 @@
 
 import { useState } from "react";
 
+import type { Translation } from "@/i18n/translations";
+
 export default function CopyButton({
   label,
   value,
   tone,
+  t,
 }: {
   label: string;
   value: string;
   tone: string;
+  t: Translation;
 }) {
   const [justCopied, setJustCopied] = useState(false);
 
@@ -37,7 +41,7 @@ export default function CopyButton({
       onClick={copy}
       className="inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-transform active:scale-95"
       style={{ backgroundColor: `${tone}1f`, color: tone }}
-      aria-label={`Copy ${label}`}
+      aria-label={`${t.copy} ${label}`}
     >
       {justCopied ? (
         <>
@@ -52,7 +56,7 @@ export default function CopyButton({
           >
             <path d="M3 8.5 6.5 12 13 4.5" />
           </svg>
-          Copied
+          {t.copied}
         </>
       ) : (
         <>

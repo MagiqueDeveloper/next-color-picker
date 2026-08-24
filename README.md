@@ -7,9 +7,10 @@ A modern color picker built with Next.js 16, React 19, TypeScript, and Tailwind 
 - Full-screen background tinted by your selected color, with a smooth transition
 - HSV picker (via [react-colorful](https://github.com/omgovich/react-colorful))
 - Copy the color as **HEX**, **RGB**, or **HSL** with one tap
-- Shareable URL built from the live origin: `/?color=HEX`
+- Shareable URL built from the live origin: `/{locale}/?color=HEX`
 - Restores your last color from `localStorage`
 - Auto-contrast text (white or black depending on the color's luminance)
+- **i18n**: English, Spanish, French, German, Portuguese, and Japanese (`/en`, `/es`, `/fr`, `/de`, `/pt`, `/ja`), with a language switcher in the UI
 - Keyboard accessible and responsive
 
 ## Getting started

@@ -9,8 +9,7 @@ const geist = Geist({
 
 export const metadata: Metadata = {
   title: "Color Picker",
-  description:
-    "A modern color picker. Pick a color, copy it in any format, and share it with a link.",
+  description: "A modern color picker.",
 };
 
 export default function RootLayout({
