@@ -1,15 +1,12 @@
-"use client";
-// Dependencies
 import { Suspense } from "react";
 
-// Components
-import MainPage from "@/components/MainPage";
-import LoadingBG from "@/components/LoadingBG";
+import ColorPickerApp from "@/components/ColorPickerApp";
+import LoadingScreen from "@/components/LoadingScreen";
 
-export default function HomePage() {
-    return (
-        <Suspense fallback={<LoadingBG />}>
-            <MainPage />
-        </Suspense>
-    );
+export default function Home() {
+  return (
+    <Suspense fallback={<LoadingScreen />}>
+      <ColorPickerApp />
+    </Suspense>
+  );
 }
