@@ -9,8 +9,6 @@ import CopyButton from "./CopyButton";
 
 const DEFAULT_COLOR = "#aabbcc";
 const LAST_COLOR_KEY = "ncp:lastColor";
-const HISTORY_KEY = "ncp:recentColors";
-const MAX_HISTORY = 8;
 
 function toneFor(hex: string) {
   return colord(hex).isDark() ? "#ffffff" : "#1a1a1a";
@@ -22,7 +20,6 @@ export default function ColorPickerApp() {
   const [color, setColor] = useState(DEFAULT_COLOR);
   const [tone, setTone] = useState("#1a1a1a");
   const [ready, setReady] = useState(false);
-  const [recent, setRecent] = useState<string[]>([]);
   const [shareUrl, setShareUrl] = useState("");
 
   // Initial load: URL ?color= wins, then localStorage, then default.
@@ -34,21 +31,12 @@ export default function ColorPickerApp() {
     const fromStorage =
       stored && colord(stored).isValid() ? stored : null;
 
-    const initial = fromQuery ?? fromStorage ?? DEFAULT_COLOR;
+ const initial = fromQuery ?? fromStorage ?? DEFAULT_COLOR;
     setColor(initial);
     setTone(toneFor(initial));
 
-    try {
-      const saved = JSON.parse(
-        localStorage.getItem(HISTORY_KEY) ?? "[]"
-      ) as string[];
-      setRecent(Array.isArray(saved) ? saved : []);
-    } catch {
-      setRecent([]);
-    }
-
     // Let the background ease from the default color to the loaded one.
-    const t = window.setTimeout(() => setReady(true), 600);
+    const t = window.setTimeout(() => setReady(true), 200);
     return () => window.clearTimeout(t);
   }, [searchParams]);
 
@@ -68,14 +56,6 @@ export default function ColorPickerApp() {
 
   const select = useCallback((next: string) => {
     setColor(next);
-    setRecent((prev) => {
-      const deduped = prev.filter(
-        (c) => c.toLowerCase() !== next.toLowerCase()
-      );
-      const updated = [next, ...deduped].slice(0, MAX_HISTORY);
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(updated));
-      return updated;
-    });
   }, []);
 
   const rgb = colord(color).toRgbString();
@@ -83,11 +63,11 @@ export default function ColorPickerApp() {
 
   return (
     <main
-      className="flex min-h-dvh w-full items-center justify-center p-4 transition-colors duration-1000"
+      className="flex min-h-dvh w-full items-center justify-center p-4 transition-colors duration-300"
       style={{ backgroundColor: color, color: tone }}
     >
       <div
-        className={`w-full max-w-md rounded-3xl border p-6 shadow-2xl backdrop-blur-2xl transition-opacity duration-700 ${
+        className={`w-full max-w-md rounded-3xl border p-6 shadow-2xl backdrop-blur-2xl transition-opacity duration-300 ${
           ready ? "opacity-100" : "opacity-0"
         }`}
         style={{
@@ -118,31 +98,6 @@ export default function ColorPickerApp() {
           </span>
           <CopyButton label="URL" value={shareUrl} tone={tone} />
         </div>
-
-        {recent.length > 0 && (
-          <div className="mt-5">
-            <p className="text-xs font-medium uppercase tracking-widest opacity-60">
-              Recent
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {recent.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  onClick={() => select(c)}
-                  aria-label={`Select ${c}`}
-                  title={c}
-                  className="h-8 w-8 rounded-full border transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2"
-                  style={{
-                    backgroundColor: c,
-                    borderColor: `${tone}40`,
-                    outlineColor: tone,
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </main>
   );
